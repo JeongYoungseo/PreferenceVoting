@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.RatingBar;
 import android.widget.TextView;
 
@@ -31,11 +32,24 @@ public class ResultActivity extends AppCompatActivity {
 
         TextView[] textArr = new TextView[charNameArr.length];
         RatingBar[] ratingBars = new RatingBar[charNameArr.length];
+        ImageView imgTop = findViewById(R.id.imgTop);
+        TextView txtTopName = findViewById(R.id.txtTopName);
 
         int[] textIdArr = {R.id.text1, R.id.text2, R.id.text3, R.id.text4,
                 R.id.text5, R.id.text6, R.id.text7, R.id.text8, R.id.text9};
         int[] ratingIdArr = {R.id.rating1, R.id.rating2, R.id.rating3, R.id.rating4,
                 R.id.rating5, R.id.rating6, R.id.rating7, R.id.rating8, R.id.rating9};
+        int[] imageFileId = intent.getIntArrayExtra("imageFileId");
+
+        int maxIndex = 0;
+        for(int i=1;i<voteCount.length;i++){
+            if(voteCount[i] > voteCount[maxIndex]){
+                maxIndex = i;
+            }
+        }
+
+        imgTop.setImageResource(imageFileId[maxIndex]);
+        txtTopName.setText(charNameArr[maxIndex]);
 
         for (int i = 0; i < textArr.length; i++) {
             textArr[i] = findViewById(textIdArr[i]);

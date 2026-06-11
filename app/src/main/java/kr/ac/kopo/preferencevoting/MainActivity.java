@@ -37,7 +37,19 @@ public class MainActivity extends AppCompatActivity {
         ImageView[] imgvArr = new ImageView[9];
         int[] imgvIdArr = {R.id.imgv1, R.id.imgv2, R.id.imgv3, R.id.imgv4, R.id.imgv5, R.id.imgv6, R.id.imgv7, R.id.imgv8, R.id.imgv9};
 
-        final String[] charNameArr = {"포차코", "시나모롤", "마이멜로디", "헬로키티", "폼폼푸린", "케로피", "턱시도샘", "쿠로미", "쿠데타마"};
+        final String[] charNameArr = {"포차코", "시나모롤", "마이멜로디", "쿠데타마", "헬로키티", "폼폼푸린", "케로피", "턱시도샘", "쿠로미"};
+
+        int[] imageFileId = {
+                R.drawable.img1,
+                R.drawable.img2,
+                R.drawable.img3,
+                R.drawable.img4,
+                R.drawable.img5,
+                R.drawable.img6,
+                R.drawable.img7,
+                R.drawable.img8,
+                R.drawable.img9
+        };
 
         for (int i = 0; i < imgvArr.length; i++) {
             final int index;
@@ -59,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
                 Intent intent = new Intent(getApplicationContext(), ResultActivity.class);
                 intent.putExtra("voteCount", voteCount);
                 intent.putExtra("charNameArr", charNameArr);
+                intent.putExtra("imageFileId", imageFileId);   // 추가
                 startActivity(intent);
             }
         });
